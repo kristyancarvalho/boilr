@@ -9,7 +9,7 @@ from boilr.runner import CommandError, Runner
 
 
 def answers(base: Path, *extra: str, name: str = "demo") -> list[str]:
-    return [name, str(base), *extra]
+    return [name, str(base / name), *extra]
 
 
 def git(path: Path, *args: str) -> str:
@@ -18,12 +18,12 @@ def git(path: Path, *args: str) -> str:
 
 def test_full_flow(tmp_path: Path) -> None:
     github = FakeGitHub(tmp_path)
-    prompter, _ = scripted(answers(tmp_path, "", "2", "", "s", "s", "", "", "", "s"))
+    prompter, _ = scripted(answers(tmp_path, "", "2", "", "y", "y", "", "", "", "y"))
 
     assert run(prompter, github) == 0
 
     project = tmp_path / "demo"
-    assert (project / "README.md").read_bytes() == b""
+    assert (project / "README.md").read_text() == "# demo\n\nA brief description of demo.\n"
     assert (project / ".gitignore").read_text() == "/specs/\n"
     assert f"{date.today().year} Ada" in (project / "LICENSE").read_text()
     assert "demo" in (project / "CONTRIBUTING.md").read_text(encoding="utf-8")
@@ -36,7 +36,7 @@ def test_full_flow(tmp_path: Path) -> None:
 
 def test_minimal_public_project(tmp_path: Path) -> None:
     github = FakeGitHub(tmp_path)
-    prompter, _ = scripted(answers(tmp_path, "", "", "", "", "2", "", "s"))
+    prompter, _ = scripted(answers(tmp_path, "", "", "", "", "2", "", "y"))
 
     assert run(prompter, github) == 0
 
@@ -45,7 +45,7 @@ def test_minimal_public_project(tmp_path: Path) -> None:
 
 
 def test_specs_directory_is_ignored(tmp_path: Path) -> None:
-    prompter, _ = scripted(answers(tmp_path, "", "", "", "", "", "", "s"))
+    prompter, _ = scripted(answers(tmp_path, "", "", "", "", "", "", "y"))
     run(prompter, FakeGitHub(tmp_path))
     project = tmp_path / "demo"
     (project / "specs").mkdir()
@@ -66,15 +66,15 @@ def test_declined_confirmation_creates_nothing(tmp_path: Path) -> None:
 def test_existing_repository_asks_again(tmp_path: Path) -> None:
     github = FakeGitHub(tmp_path, existing=("octocat/taken",))
     prompter, output = scripted(
-        answers(tmp_path, *answers(tmp_path, "", "", "", "", "", "", "s"), name="taken")
+        answers(tmp_path, *answers(tmp_path, "", "", "", "", "", "", "y"), name="taken")
     )
 
     assert run(prompter, github) == 0
-    assert any("já existe no GitHub" in line for line in output)
+    assert any("already exists on GitHub" in line for line in output)
 
 
 def test_publish_failure_explains_how_to_finish(tmp_path: Path) -> None:
-    prompter, _ = scripted(answers(tmp_path, "", "", "", "", "", "", "s"))
+    prompter, _ = scripted(answers(tmp_path, "", "", "", "", "", "", "y"))
 
     with pytest.raises(BoilrError, match="gh repo create octocat/demo --private"):
         run(prompter, FakeGitHub(tmp_path, fail_create=True))
@@ -89,7 +89,7 @@ def test_commit_failure_removes_new_directory(tmp_path: Path) -> None:
                 raise CommandError(args, "boom")
             return super().run(args, cwd)
 
-    prompter, _ = scripted(answers(tmp_path, "", "", "", "", "", "", "s"))
+    prompter, _ = scripted(answers(tmp_path, "", "", "", "", "", "", "y"))
 
     with pytest.raises(CommandError):
         run(prompter, BrokenCommit(tmp_path))

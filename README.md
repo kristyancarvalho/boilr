@@ -1,75 +1,74 @@
 # boilr
 
-CLI em Python que cria o boilerplate de um projeto e o publica no GitHub.
+A Python CLI that generates project boilerplate and publishes it to GitHub.
 
-## O que ele cria
+## What it creates
 
-- Branches `master` e `dev`.
-- `.gitignore` ignorando `specs/` na raiz.
-- `README.md` vazio.
-- `LICENSE`, `CONTRIBUTING.md` e `SECURITY.md`, se você escolher.
-- Primeiro commit no formato `tipo(escopo): sumário` (padrão: `chore(repo): add readme`).
-- Repositório no GitHub, privado por padrão.
+- `master` and `dev` branches.
+- A `.gitignore` that excludes the root `specs/` directory.
+- An English starter `README.md`.
+- Optional `LICENSE`, `CONTRIBUTING.md`, and `SECURITY.md` files.
+- An initial commit in `type(scope): summary` format (default: `chore(repo): add readme`).
+- A GitHub repository, private by default.
 
-## Requisitos
+## Requirements
 
-- Python 3.10 ou superior
+- Python 3.10 or newer
 - [git](https://git-scm.com/)
-- [GitHub CLI](https://cli.github.com/) autenticado (`gh auth login`)
+- [GitHub CLI](https://cli.github.com/) authenticated with `gh auth login`
 
-## Instalação
+## Installation
 
-Com [pipx](https://pipx.pypa.io/), para usar o comando `boilr` em qualquer diretório:
+With [pipx](https://pipx.pypa.io/), install the `boilr` command for use from any directory:
 
 ```sh
 pipx install .
 ```
 
-Para desenvolvimento:
+For development:
 
 ```sh
 make install
 make run
 ```
 
-## Uso
+## Usage
 
 ```sh
 boilr
 ```
 
-O programa pergunta:
+The program asks for:
 
-| Pergunta | Padrão |
+| Prompt | Default |
 | --- | --- |
-| Nome do projeto | obrigatório |
-| Diretório onde criar o projeto | diretório atual |
-| Descrição do repositório | vazia |
-| Nome e e-mail para commits | só se o git não tiver |
-| Licença | nenhuma |
-| Titular dos direitos autorais | `user.name` do git (MIT e BSD) |
-| CONTRIBUTING.md | não |
-| SECURITY.md e e-mail de contato | não |
-| Visibilidade | privado |
-| Mensagem do primeiro commit | `chore(repo): add readme` |
-| Confirmação do usuário do GitHub | não |
+| Project name | required |
+| Project directory | current directory / project name |
+| Repository description | empty |
+| Name and email for commits | only if missing from git config |
+| License | none |
+| Copyright holder | `user.name` from git (MIT and BSD) |
+| `CONTRIBUTING.md` | no |
+| `SECURITY.md` and contact email | no |
+| Visibility | private |
+| Initial commit message | `chore(repo): add readme` |
+| GitHub account confirmation | no |
 
-Nada é criado antes da confirmação final. O texto das licenças é obtido da API do GitHub.
+The project directory is the full destination path. Relative paths and `~` are supported.
+Nothing is created before the final confirmation. License text comes from the GitHub API.
 
-Para usar outra conta, execute `gh auth switch` antes.
+To use a different GitHub account, run `gh auth switch` first.
 
-## Desenvolvimento
+## Development
 
-| Comando | Ação |
+| Command | Action |
 | --- | --- |
-| `make install` | cria `.venv` e instala as dependências |
-| `make lint` | verifica lint e formatação |
-| `make format` | corrige e formata |
-| `make test` | roda os testes |
-| `make check` | lint e testes |
-| `make build` | gera o pacote |
-| `make clean` | remove artefatos |
+| `make install` | creates `.venv` and installs dependencies |
+| `make lint` | checks lint and formatting |
+| `make format` | fixes and formats code |
+| `make test` | runs the tests |
+| `make check` | runs lint and tests |
+| `make build` | builds the package |
+| `make clean` | removes build artifacts |
 
-Os testes usam git real e um GitHub simulado; nenhum repositório é criado.
-
-Veja [CONTRIBUTING.md](CONTRIBUTING.md).
+See [CONTRIBUTING.md](CONTRIBUTING.md).

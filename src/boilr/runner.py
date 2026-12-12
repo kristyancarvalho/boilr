@@ -4,7 +4,7 @@ from pathlib import Path
 
 class CommandError(Exception):
     def __init__(self, args: list[str], detail: str) -> None:
-        super().__init__(f"Falha ao executar `{' '.join(args)}`: {detail}")
+        super().__init__(f"Failed to run `{' '.join(args)}`: {detail}")
 
 
 class Runner:

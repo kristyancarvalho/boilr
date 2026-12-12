@@ -1,29 +1,29 @@
-# Contribuindo com o boilr
+# Contributing to boilr
 
-Obrigado pelo interesse em contribuir com o boilr.
+Thanks for your interest in contributing to boilr.
 
 ## Branches
 
-- `master`: versão estável.
-- `dev`: integração do desenvolvimento.
+- `master`: stable releases.
+- `dev`: development integration.
 
-Crie sua branch a partir de `dev` e abra o pull request de volta para `dev`.
-A `master` recebe apenas merges vindos de `dev`.
+Create your branch from `dev` and open a pull request back to `dev`.
+Only merge changes from `dev` into `master`.
 
 ## Commits
 
-Formato: `tipo(escopo): sumário`
+Format: `type(scope): summary`
 
-Exemplo: `chore(repo): add readme`
+Example: `chore(repo): add readme`
 
-Tipos aceitos: `feat`, `fix`, `docs`, `style`, `refactor`, `perf`, `test`, `build`, `ci`, `chore`, `revert`.
+Accepted types: `feat`, `fix`, `docs`, `style`, `refactor`, `perf`, `test`, `build`, `ci`, `chore`, `revert`.
 
-## Especificações
+## Specifications
 
-O diretório `specs/` é local e não é versionado.
+The `specs/` directory is local and is not versioned.
 
-## Código
+## Code
 
-- Python 3.10 ou superior, sem dependências em tempo de execução.
-- Não use comentários no código.
-- Rode `make check` antes de abrir o pull request.
+- Python 3.10 or newer, with no runtime dependencies.
+- Do not add comments to the code.
+- Run `make check` before opening a pull request.

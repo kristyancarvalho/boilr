@@ -13,7 +13,7 @@ class License:
 
 
 LICENSES = (
-    License("Nenhuma", ""),
+    License("None", ""),
     License("MIT", "mit", needs_holder=True),
     License("Apache 2.0", "apache-2.0"),
     License("GPL 3.0", "gpl-3.0"),
@@ -26,48 +26,53 @@ def fill_license(body: str, year: int, holder: str) -> str:
     return body.replace("[year]", str(year)).replace("[fullname]", holder)
 
 
+def readme(name: str, description: str) -> str:
+    summary = description or f"A brief description of {name}."
+    return f"# {name}\n\n{summary}\n"
+
+
 def contributing(name: str) -> str:
     types = ", ".join(f"`{item}`" for item in COMMIT_TYPES)
-    return f"""# Contribuindo com o {name}
+    return f"""# Contributing to {name}
 
-Obrigado pelo interesse em contribuir com o {name}.
+Thanks for your interest in contributing to {name}.
 
 ## Branches
 
-- `master`: versão estável.
-- `dev`: integração do desenvolvimento.
+- `master`: stable releases.
+- `dev`: development integration.
 
-Crie sua branch a partir de `dev` e abra o pull request de volta para `dev`.
-A `master` recebe apenas merges vindos de `dev`.
+Create your branch from `dev` and open a pull request back to `dev`.
+Only merge changes from `dev` into `master`.
 
 ## Commits
 
-Formato: `tipo(escopo): sumário`
+Format: `type(scope): summary`
 
-Exemplo: `chore(repo): add readme`
+Example: `chore(repo): add readme`
 
-Tipos aceitos: {types}.
+Accepted types: {types}.
 
-## Especificações
+## Specifications
 
-O diretório `specs/` é local e não é versionado.
+The `specs/` directory is local and is not versioned.
 """
 
 
 def security(name: str, contact: str) -> str:
-    return f"""# Política de Segurança do {name}
+    return f"""# Security Policy for {name}
 
-## Como reportar uma vulnerabilidade
+## Reporting a vulnerability
 
-Não abra uma issue pública. Envie os detalhes para {contact}.
+Do not open a public issue. Send the details to {contact}.
 
-Inclua:
+Include:
 
-- descrição do problema e do impacto;
-- passos para reproduzir;
-- versão ou commit afetado.
+- a description of the issue and its impact;
+- steps to reproduce it;
+- the affected version or commit.
 
-## Versões suportadas
+## Supported versions
 
-Correções de segurança são aplicadas à versão mais recente da branch `master`.
+Security fixes are applied to the latest version on the `master` branch.
 """

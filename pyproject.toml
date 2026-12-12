@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "boilr"
 version = "0.1.0"
-description = "Cria o boilerplate de um projeto e o publica no GitHub"
+description = "Generate project boilerplate and publish it to GitHub"
 readme = "README.md"
 requires-python = ">=3.10"
 dependencies = []
